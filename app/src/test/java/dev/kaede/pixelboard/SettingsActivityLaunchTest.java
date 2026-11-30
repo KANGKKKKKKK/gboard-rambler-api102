@@ -53,7 +53,8 @@ public final class SettingsActivityLaunchTest {
             assertFalse(ModuleApp.connected());
             findSwitch(activity.findViewById(android.R.id.content), UpstreamFeature.QUICK_INSERT.title)
                     .setChecked(true);
-            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            org.robolectric.shadow.api.Shadow.<org.robolectric.shadows.ShadowLooper>
+                    extract(android.os.Looper.getMainLooper()).idle();
             android.widget.TextView feedback = activity.findViewById(com.google.android.material.R.id.snackbar_text);
             assertNotNull(feedback);
             assertEquals("已保存，等待 LSPosed 服务连接", feedback.getText().toString());
